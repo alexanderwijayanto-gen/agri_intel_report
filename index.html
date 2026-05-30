@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌾 Agri-Intelligence Brief - 30 Mei 2026</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (via CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Phosphor Icons (Modern Icons) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind Configuration & Custom Styles -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        agri: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            /* Fallback font added directly to body to safeguard against CDN failure */
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        @media print {
+            body { background: white; }
+            .no-print { display: none !important; }
+            .print-break { page-break-before: always; }
+            .shadow-sm, .shadow-md, .shadow-lg { box-shadow: none !important; border: 1px solid #e2e8f0; }
+            .hide-on-print-temp { display: none !important; }
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+        
+        table th {
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+        }
+        table tr:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 transition-colors duration-300">
+
+    <div class="max-w-7xl mx-auto bg-white dark:bg-slate-950 rounded-2xl shadow-xl overflow-hidden border border-slate-100 dark:border-slate-800 transition-colors duration-300">
+        
+        <!-- HEADER SECTION -->
+        <header class="bg-agri-900 text-white p-8 md:p-12 relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 20px 20px;"></div>
+            
+            <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                <div>
+                    <div class="flex items-center gap-3 mb-2">
+                        <i class="ph-fill ph-plant text-agri-500 text-3xl" aria-hidden="true"></i>
+                        <span class="text-agri-100 font-semibold tracking-wider text-sm uppercase">Sistem Monitor Risiko 9 Komoditas Strategis</span>
+                    </div>
+                    <h1 class="text-3xl md:text-5xl font-bold tracking-tight mb-2">Agri-Intelligence Brief</h1>
+                    <p class="text-agri-50 text-lg opacity-90 max-w-3xl">Integrasi Dampak El Niño, Volatilitas Harga Pangan, CPO, dan Input Produksi.</p>
+                </div>
+                
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleDarkMode()" aria-label="Aktifkan Mode Gelap/Terang" class="no-print bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-sm transition-all text-white p-2.5 rounded-lg flex items-center justify-center">
+                        <i id="theme-icon" class="ph-fill ph-moon text-xl" aria-hidden="true"></i>
+                    </button>
+                    <button onclick="window.print()" aria-label="Cetak atau ekspor dokumen ini ke PDF" class="no-print bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-sm transition-all text-white py-2.5 px-4 rounded-lg flex items-center gap-2 font-medium">
+                        <i class="ph ph-printer text-xl" aria-hidden="true"></i> Cetak / Simpan PDF
+                    </button>
+                </div>
+            </div>
+
+            <!-- Meta Information Pills -->
+            <div class="relative z-10 grid grid-cols-2 md:grid-cols-4 gap-4 mt-10 border-t border-white/20 pt-6">
+                <div class="flex flex-col">
+                    <span class="text-agri-100/70 text-xs uppercase font-semibold tracking-wider">Periode Observasi</span>
+                    <span class="font-bold text-lg">30 Mei 2026</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-agri-100/70 text-xs uppercase font-semibold tracking-wider">Prakiraan & Skenario</span>
+                    <span class="font-bold text-lg">90 Hari (Base Case)</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-agri-100/70 text-xs uppercase font-semibold tracking-wider">Fokus Laporan</span>
+                    <span class="font-bold text-lg flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-red-400"></span> Inflasi, TBS & Inovasi
+                    </span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-agri-100/70 text-xs uppercase font-semibold tracking-wider">Pembaruan Terakhir</span>
+                    <span id="dynamic-time" class="font-bold text-base md:text-lg">Memuat...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- NAVIGATION MENU (Flex Wrap for Mobile) -->
+        <nav class="sticky top-0 z-50 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-6 py-4 no-print shadow-sm transition-colors duration-300">
+            <div class="flex flex-wrap gap-2 md:justify-center">
+                <a href="#exec-summary" class="px-4 py-2 text-sm font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 hover:text-indigo-700 dark:hover:text-indigo-400 transition-colors flex items-center gap-2"><i class="ph-fill ph-presentation-chart text-lg" aria-hidden="true"></i> Executive Summary</a>
+                <a href="#peringatan" class="px-4 py-2 text-sm font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-red-100 dark:hover:bg-red-900/50 hover:text-red-700 dark:hover:text-red-400 transition-colors flex items-center gap-2"><i class="ph-fill ph-warning-circle text-lg" aria-hidden="true"></i> Peringatan Risiko</a>
+                <a href="#dashboard" class="px-4 py-2 text-sm font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-agri-100 dark:hover:bg-agri-900/50 hover:text-agri-700 dark:hover:text-agri-400 transition-colors flex items-center gap-2"><i class="ph-fill ph-squares-four text-lg" aria-hidden="true"></i> Dasbor Utama</a>
+                <a href="#regional" class="px-4 py-2 text-sm font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-purple-100 dark:hover:bg-purple-900/50 hover:text-purple-700 dark:hover:text-purple-400 transition-colors flex items-center gap-2"><i class="ph-fill ph-map-trifold text-lg" aria-hidden="true"></i> Fokus Regional</a>
+                <a href="#analisis" class="px-4 py-2 text-sm font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-blue-100 dark:hover:bg-blue-900/50 hover:text-blue-700 dark:hover:text-blue-400 transition-colors flex items-center gap-2"><i class="ph-fill ph-chart-line-up text-lg" aria-hidden="true"></i> Data Faktual</a>
+                <a href="#berita" class="px-4 py-2 text-sm font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-amber-100 dark:hover:bg-amber-900/50 hover:text-amber-700 dark:hover:text-amber-400 transition-colors flex items-center gap-2"><i class="ph-fill ph-globe text-lg" aria-hidden="true"></i> Berita Pasar</a>
+                <a href="#aksi" class="px-4 py-2 text-sm font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-green-100 dark:hover:bg-green-900/50 hover:text-green-700 dark:hover:text-green-400 transition-colors flex items-center gap-2"><i class="ph-fill ph-check-circle text-lg" aria-hidden="true"></i> Aksi Strategis</a>
+            </div>
+        </nav>
+
+        <!-- MAIN CONTENT CONTAINER -->
+        <main class="p-6 md:p-10 space-y-12">
+
+            <!-- EXECUTIVE SUMMARY (PROLINTAN FOCUS) -->
+            <div id="exec-summary" class="bg-indigo-50 dark:bg-indigo-950/20 border border-indigo-200 dark:border-indigo-900/50 rounded-2xl p-6 md:p-8 shadow-sm relative overflow-hidden transition-colors">
+                <div class="absolute top-0 right-0 bg-indigo-500 text-white px-4 py-1 rounded-bl-xl font-bold text-xs tracking-wider">PROLINTAN FOCUS</div>
+                
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 border-b border-indigo-200 dark:border-indigo-900/50 pb-4">
+                    <div>
+                        <h2 class="text-2xl font-bold text-indigo-900 dark:text-indigo-400 flex items-center gap-2">
+                            <i class="ph-fill ph-presentation-chart" aria-hidden="true"></i> Executive Summary: Industri Agrokimia
+                        </h2>
+                        <p class="text-indigo-700 dark:text-indigo-300 text-sm mt-1">Dampak Dinamika Pasar & Iklim terhadap Strategi Perlindungan Tanaman (30 Mei 2026)</p>
+                    </div>
+                    <button onclick="printSection('exec-summary')" class="no-print w-fit text-xs flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-200 dark:hover:bg-indigo-800 transition-colors border border-indigo-200 dark:border-indigo-800 font-semibold">
+                        <i class="ph ph-printer text-sm" aria-hidden="true"></i> Cetak Summary
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Point 1 -->
+                    <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-indigo-100 dark:border-indigo-900/30 shadow-sm">
+                        <div class="flex items-center gap-2 mb-3 text-red-600 dark:text-red-400">
+                            <i class="ph-fill ph-trend-up text-xl" aria-hidden="true"></i>
+                            <h4 class="font-bold text-slate-800 dark:text-slate-100">Boom Harga Hortikultura</h4>
+                        </div>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mb-3"><strong class="text-slate-700 dark:text-slate-300 block mb-1">Peluang Produk Premium</strong> Harga Cabai Rawit menembus Rp82.450/kg. <i>Willingness to pay</i> petani untuk melindungi tanaman berada di titik puncak.</p>
+                        <div class="bg-indigo-50 dark:bg-indigo-900/20 p-3 rounded-lg mt-auto">
+                            <span class="text-xs font-semibold text-indigo-800 dark:text-indigo-300 flex items-start gap-1.5">
+                                <i class="ph-bold ph-lightbulb mt-0.5" aria-hidden="true"></i> Dorong penjualan insektisida premium (anti Thrips/kutu) & fungisida preventif di sentra Jawa-Bali.
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Point 2 -->
+                    <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-indigo-100 dark:border-indigo-900/30 shadow-sm">
+                        <div class="flex items-center gap-2 mb-3 text-orange-600 dark:text-orange-400">
+                            <i class="ph-fill ph-warning-circle text-xl" aria-hidden="true"></i>
+                            <h4 class="font-bold text-slate-800 dark:text-slate-100">Paradoks Harga Sawit</h4>
+                        </div>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mb-3"><strong class="text-slate-700 dark:text-slate-300 block mb-1">Risiko Penurunan Serapan</strong> Harga TBS petani anjlok ditekan PKS. Petani swadaya berisiko menunda/mengurangi aplikasi herbisida gulma & pupuk non-subsidi.</p>
+                        <div class="bg-indigo-50 dark:bg-indigo-900/20 p-3 rounded-lg mt-auto">
+                            <span class="text-xs font-semibold text-indigo-800 dark:text-indigo-300 flex items-start gap-1.5">
+                                <i class="ph-bold ph-lightbulb mt-0.5" aria-hidden="true"></i> Luncurkan program promo atau "Paket Ekonomis/Bundling" herbisida untuk pertahankan market share.
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Point 3 -->
+                    <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-indigo-100 dark:border-indigo-900/30 shadow-sm">
+                        <div class="flex items-center gap-2 mb-3 text-blue-600 dark:text-blue-400">
+                            <i class="ph-fill ph-plant text-xl" aria-hidden="true"></i>
+                            <h4 class="font-bold text-slate-800 dark:text-slate-100">Inovasi Iklim Kering</h4>
+                        </div>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mb-3"><strong class="text-slate-700 dark:text-slate-300 block mb-1">Pergeseran Pasar Baru</strong> Ancaman El Niño & adaptasi Padi Tadah Hujan (Gamagora 7) di Kaltim membuka segmen baru, bersamaan kewaspadaan pupuk palsu Jatim.</p>
+                        <div class="bg-indigo-50 dark:bg-indigo-900/20 p-3 rounded-lg mt-auto">
+                            <span class="text-xs font-semibold text-indigo-800 dark:text-indigo-300 flex items-start gap-1.5">
+                                <i class="ph-bold ph-lightbulb mt-0.5" aria-hidden="true"></i> Gencarkan edukasi Bio-stimulan & ZPT anti-stres, serta sesuaikan portofolio herbisida <i>pre-emergent</i>.
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HIGH RISK ALERT (MODERATED) -->
+            <div id="peringatan" class="bg-orange-50 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-900 rounded-xl p-6 flex flex-col md:flex-row gap-6 items-start shadow-sm relative overflow-hidden transition-colors">
+                <div class="absolute top-0 left-0 w-1.5 h-full bg-orange-500"></div>
+                <div class="p-3 bg-orange-100 dark:bg-orange-900/60 rounded-full shrink-0">
+                    <i class="ph ph-warning-circle text-orange-600 dark:text-orange-400 text-3xl" aria-hidden="true"></i>
+                </div>
+                <div class="flex-1">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-1">
+                        <h2 class="text-xl font-bold text-orange-800 dark:text-orange-400">PANTAUAN MULTI-SEKTOR: LONJAKAN CABAI, PARADOKS TBS, & INOVASI TADAH HUJAN</h2>
+                        <button onclick="printSection('peringatan')" class="no-print shrink-0 text-xs flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300 hover:bg-orange-200 dark:hover:bg-orange-800 transition-colors border border-orange-200 dark:border-orange-800 font-semibold">
+                            <i class="ph ph-printer text-sm" aria-hidden="true"></i> Cetak Alert
+                        </button>
+                    </div>
+                    <p class="text-orange-900 dark:text-orange-300 font-medium text-lg mb-2">Peringatan Kelangkaan SPHP Daerah & Penurunan Harga Sawit Petani</p>
+                    <ul class="text-orange-800 dark:text-orange-300 space-y-1 mb-4 list-disc list-inside">
+                        <li><strong>Volatilitas Hortikultura & Pangan:</strong> Harga Cabai Rawit Merah meroket ke level ekstrem Rp82.450/kg (berdasarkan data PIHPS). Sementara itu, beras kelas bawah/SPHP dan Minyakita dilaporkan mengalami kekosongan stok di beberapa wilayah seperti Kota Malang, meski stok Bulog secara makro aman.</li>
+                        <li><strong>Paradoks Kelapa Sawit (TBS):</strong> Meskipun harga referensi CPO global relatif terjaga, terjadi anomali di lapangan di mana harga Tandan Buah Segar (TBS) di tingkat petani justru anjlok parah, memaksa Kementan mengeluarkan ancaman tegas pencabutan izin bagi Pabrik Kelapa Sawit (PKS) pelanggar.</li>
+                        <li><strong>Agrokimia & Inovasi Adaptif:</strong> Distribusi pupuk subsidi mulai terawasi <i>real-time</i> melalui "Command Center 2026" dari Pupuk Indonesia. Sebagai respons iklim, UGM & Pemkab di Kaltim mulai masif menguji Padi Gamagora 7, varietas super genjah khusus lahan tadah hujan.</li>
+                    </ul>
+                </div>
+                <div class="bg-white dark:bg-slate-900 px-5 py-4 rounded-lg border border-orange-100 dark:border-orange-900/50 shadow-sm text-center shrink-0 transition-colors">
+                    <div class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide mb-1">Indeks Risiko Komposit</div>
+                    <div class="text-3xl font-black text-orange-600 dark:text-orange-500 flex items-center justify-center gap-2">
+                        8.20 <span class="text-lg text-slate-400 dark:text-slate-500 font-normal">/10</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXECUTIVE DASHBOARD WIDGETS -->
+            <div id="dashboard">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                    <h2 class="text-2xl font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2 transition-colors">
+                        <i class="ph-fill ph-squares-four text-agri-600 dark:text-agri-500" aria-hidden="true"></i> Dasbor Multi-Komoditas
+                    </h2>
+                    <button onclick="printSection('dashboard')" class="no-print w-fit text-xs flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors border border-slate-200 dark:border-slate-700 font-semibold">
+                        <i class="ph ph-printer text-sm" aria-hidden="true"></i> Cetak Dasbor
+                    </button>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    
+                    <!-- Pangan Pokok (Padi/Beras) -->
+                    <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm card-hover overflow-hidden relative transition-colors">
+                        <div class="h-1 w-full bg-blue-500 absolute top-0 left-0"></div>
+                        <div class="p-5 flex flex-col h-full">
+                            <h3 class="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2 mb-4">
+                                <i class="ph-duotone ph-bowl-food text-blue-500 text-xl" aria-hidden="true"></i> Pangan Pokok (Padi & Gabah)
+                            </h3>
+                            <div class="space-y-3 flex-1">
+                                <div class="flex justify-between items-center text-sm">
+                                    <span class="text-slate-500 dark:text-slate-400">Harga GKP Petani</span>
+                                    <span class="font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-2">~Rp 7.300/kg <span class="px-2 py-0.5 rounded-full bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-400 text-xs font-bold">NAIK</span></span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm">
+                                    <span class="text-slate-500 dark:text-slate-400">Batas HPP GKP</span>
+                                    <span class="font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-2">Rp 6.500/kg <span class="px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-400 text-xs font-bold">TETAP</span></span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm">
+                                    <span class="text-slate-500 dark:text-slate-400">Inovasi Tanam</span>
+                                    <span class="font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-2">Padi Gamagora 7 <span class="px-2 py-0.5 rounded-full bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-400 text-xs font-bold">SOLUSI</span></span>
+                                </div>
+                            </div>
+                            <div class="mt-4 bg-slate-50 dark:bg-slate-800/50 p-3 rounded-lg border border-slate-100 dark:border-slate-800 transition-colors">
+                                <p class="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed"><strong class="text-slate-800 dark:text-slate-300">Status:</strong> Harga GKP merangkak naik melebihi HPP karena pasokan yang mulai melandai pasca puncak panen. Padi tadah hujan (Gamagora) masif diuji.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hortikultura & Cabai -->
+                    <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm card-hover overflow-hidden relative transition-colors">
+                        <div class="h-1 w-full bg-red-500 absolute top-0 left-0"></div>
+                        <div class="p-5 flex flex-col h-full">
+                            <h3 class="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2 mb-4">
+                                <i class="ph-duotone ph-pepper text-red-500 text-xl" aria-hidden="true"></i> Cabai & Bawang
+                            </h3>
+                            <div class="space-y-3 flex-1">
+                                <div class="flex justify-between items-center text-sm">
+                                    <span class="text-slate-500 dark:text-slate-400">Cabai Rawit Merah</span>
+                                    <span class="font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-2">Rp 82.450/kg <span class="px-2 py-0.5 rounded-full bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-400 text-xs font-bold">KRITIS</span></span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm">
+                                    <span class="text-slate-500 dark:text-slate-400">Cabai Merah Keriting</span>
+                                    <span class="font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-2">Meroket 21% <span class="px-2 py-0.5 rounded-full bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-400 text-xs font-bold">EKSTREM</span></span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm">
+                                    <span class="text-slate-500 dark:text-slate-400">Bawang Merah</span>
+                                    <span class="font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-2">Rp 50.400/kg <span class="px-2 py-0.5 rounded-full bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-400 text-xs font-bold">NAIK</span></span>
+                                </div>
+                            </div>
+                            <div class="mt-4 bg-slate-50 dark:bg-slate-800/50 p-3 rounded-lg border border-slate-100 dark:border-slate-800 transition-colors">
+                                <p class="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed"><strong class="text-slate-800 dark:text-slate-300">Status:</strong> Lonjakan tajam di seluruh komoditas cabai, mencatatkan anomali inflasi ganda yang langsung menekan daya beli dapur.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Perkebunan Pangan -->
+                    <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm card-hover overflow-hidden relative transition-colors">
+                        <div class="h-1 w-full bg-amber-500 absolute top-0 left-0"></div>
+                        <div class="p-5 flex flex-col h-full">
+                            <h3 class="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2 mb-4">
+                                <i class="ph-duotone ph-plant text-amber-500 text-xl" aria-hidden="true"></i> Sawit & Ekspor
+                            </h3>
+                            <div class="space-y-3 flex-1">
+                                <div class="flex justify-between items-center text-sm">
+                                    <span class="text-slate-500 dark:text-slate-400">Referensi CPO Juni</span>
+                                    <span class="font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-2">USD 1.029/MT <span class="px-2 py-0.5 rounded-full bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-400 text-xs font-bold">TURUN</span></span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm">
+                                    <span class="text-slate-500 dark:text-slate-400">Harga CPO Global</span>
+                                    <span class="font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-2">4.564 RM/ton <span class="px-2 py-0.5 rounded-full bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-400 text-xs font-bold">NAIK</span></span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm">
+                                    <span class="text-slate-500 dark:text-slate-400">Harga TBS Petani</span>
+                                    <span class="font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-2">Anjlok Drastis <span class="px-2 py-0.5 rounded-full bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-400 text-xs font-bold">KRITIS</span></span>
+                                </div>
+                            </div>
+                            <div class="mt-4 bg-slate-50 dark:bg-slate-800/50 p-3 rounded-lg border border-slate-100 dark:border-slate-800 transition-colors">
+                                <p class="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed"><strong class="text-slate-800 dark:text-slate-300">Status:</strong> Paradoks market: Kementan mengancam PKS yang membeli TBS sawit murah dari petani saat harga global sedang tinggi.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Kopi & Kakao -->
+                    <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm card-hover overflow-hidden relative transition-colors">
+                        <div class="h-1 w-full bg-pink-500 absolute top-0 left-0"></div>
+                        <div class="p-5 flex flex-col h-full">
+                            <h3 class="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2 mb-4">
+                                <i class="ph-duotone ph-coffee text-pink-500 text-xl" aria-hidden="true"></i> Perluasan Lahan
+                            </h3>
+                            <div class="space-y-3 flex-1">
+                                <div class="flex justify-between items-center text-sm">
+                                    <span class="text-slate-500 dark:text-slate-400">Cetak Sawah (Kutim)</span>
+                                    <span class="font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-2">Tercapai 400 Ha <span class="px-2 py-0.5 rounded-full bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-400 text-xs font-bold">PROGRESS</span></span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm">
+                                    <span class="text-slate-500 dark:text-slate-400">Lahan Lampung</span>
+                                    <span class="font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-2">15.693 Hektare <span class="px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-400 text-xs font-bold">OPTIMASI</span></span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm">
+                                    <span class="text-slate-500 dark:text-slate-400">Kendala Eksekusi</span>
+                                    <span class="font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-2">Irigasi Tadah Hujan <span class="px-2 py-0.5 rounded-full bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-400 text-xs font-bold">TANTANGAN</span></span>
+                                </div>
+                            </div>
+                            <div class="mt-4 bg-slate-50 dark:bg-slate-800/50 p-3 rounded-lg border border-slate-100 dark:border-slate-800 transition-colors">
+                                <p class="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed"><strong class="text-slate-800 dark:text-slate-300">Status:</strong> Daerah berpacu memperluas lahan (Kutim, Lampung) demi swasembada, mencari cara menyiasati lahan tanpa irigasi teknis.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Biaya Input (Urea & NPK) -->
+                    <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm card-hover overflow-hidden relative transition-colors">
+                        <div class="h-1 w-full bg-purple-500 absolute top-0 left-0"></div>
+                        <div class="p-5 flex flex-col h-full">
+                            <h3 class="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2 mb-4">
+                                <i class="ph-duotone ph-flask text-purple-500 text-xl" aria-hidden="true"></i> Agrokimia & Distribusi
+                            </h3>
+                            <div class="space-y-3 flex-1">
+                                <div class="flex justify-between items-center text-sm">
+                                    <span class="text-slate-500 dark:text-slate-400">Pengawasan</span>
+                                    <span class="font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-2">Command Center 2026 <span class="px-2 py-0.5 rounded-full bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-400 text-xs font-bold">DIGITAL</span></span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm">
+                                    <span class="text-slate-500 dark:text-slate-400">Serapan Sumatera</span>
+                                    <span class="font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-2">683 Ribu Ton <span class="px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-400 text-xs font-bold">LANCAR</span></span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm">
+                                    <span class="text-slate-500 dark:text-slate-400">Tindak Pidana (Blitar)</span>
+                                    <span class="font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-2">Pupuk Ilegal <span class="px-2 py-0.5 rounded-full bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-400 text-xs font-bold">AWAS</span></span>
+                                </div>
+                            </div>
+                            <div class="mt-4 bg-slate-50 dark:bg-slate-800/50 p-3 rounded-lg border border-slate-100 dark:border-slate-800 transition-colors">
+                                <p class="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed"><strong class="text-slate-800 dark:text-slate-300">Status:</strong> Digitalisasi pengawasan Pupuk Indonesia menjamin pupuk datang tepat waktu, namun polisi baru mengungkap gudang pupuk ilegal di Jatim.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- REGIONAL FOCUS -->
+            <div id="regional" class="mt-12">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                    <div class="flex items-center gap-3">
+                        <i class="ph-fill ph-map-trifold text-agri-600 dark:text-agri-500 text-3xl" aria-hidden="true"></i>
+                        <div>
+                            <h2 class="text-2xl font-bold text-slate-800 dark:text-slate-100">Komparasi Risiko Regional</h2>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">Peta dikotomi agrikultur: Jawa (Volatilitas) vs. Luar Jawa (Ekspansi & Ekspor) per 30 Mei 2026</p>
+                        </div>
+                    </div>
+                    <button onclick="printSection('regional')" class="no-print w-fit text-xs flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors border border-slate-200 dark:border-slate-700 font-semibold">
+                        <i class="ph ph-printer text-sm" aria-hidden="true"></i> Cetak Regional
+                    </button>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Jawa Card -->
+                    <div class="bg-white dark:bg-slate-900 border border-red-200 dark:border-red-900/50 rounded-xl shadow-sm p-6 md:p-8 relative overflow-hidden card-hover transition-colors">
+                        <div class="absolute top-0 right-0 bg-red-100 dark:bg-red-900/60 text-red-700 dark:text-red-400 px-4 py-1 rounded-bl-xl font-bold text-xs tracking-wider">DEFISIT & GANGGUAN</div>
+                        
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-full bg-red-50 dark:bg-red-900/30 flex items-center justify-center">
+                                <i class="ph-fill ph-map-pin text-red-500 dark:text-red-400 text-2xl" aria-hidden="true"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-slate-800 dark:text-slate-100">Pulau Jawa & Bali</h4>
+                                <p class="text-sm text-slate-500 dark:text-slate-400 font-medium">Volatilitas Konsumen Tinggi</p>
+                            </div>
+                        </div>
+                        
+                        <ul class="space-y-4 mt-6">
+                            <li class="flex items-start gap-3">
+                                <div class="bg-red-50 dark:bg-red-900/30 p-1.5 rounded-lg shrink-0 mt-0.5"><i class="ph-bold ph-warning-circle text-red-500 dark:text-red-400 text-lg" aria-hidden="true"></i></div>
+                                <div>
+                                    <strong class="text-slate-800 dark:text-slate-200 text-sm block mb-1">Kekosongan SPHP & Minyakita</strong>
+                                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Pasar eceran Jatim (khususnya Kota Malang) mendapati kelangkaan stok SPHP Bulog di lapangan, mengganggu opsi beras murah bagi masyarakat.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="bg-red-50 dark:bg-red-900/30 p-1.5 rounded-lg shrink-0 mt-0.5"><i class="ph-bold ph-trend-up text-red-500 dark:text-red-400 text-lg" aria-hidden="true"></i></div>
+                                <div>
+                                    <strong class="text-slate-800 dark:text-slate-200 text-sm block mb-1">Inflasi Bali & Jawa</strong>
+                                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Cabai Rawit Merah meroket ekstrem. Di Jatim/Bali harga melambung antara Rp74k - Rp84k, memberikan pukulan langsung pada HPP sektor kuliner pariwisata.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="bg-red-50 dark:bg-red-900/30 p-1.5 rounded-lg shrink-0 mt-0.5"><i class="ph-bold ph-flask text-red-500 dark:text-red-400 text-lg" aria-hidden="true"></i></div>
+                                <div>
+                                    <strong class="text-slate-800 dark:text-slate-200 text-sm block mb-1">Peredaran Pupuk Palsu</strong>
+                                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Polres Tulungagung baru saja menggerebek truk dan gudang penyimpan puluhan sak pupuk ilegal tanpa label asli, memanfaatkan celah permintaan tinggi.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Sumatera Card -->
+                    <div class="bg-white dark:bg-slate-900 border border-green-200 dark:border-green-900/50 rounded-xl shadow-sm p-6 md:p-8 relative overflow-hidden card-hover transition-colors">
+                        <div class="absolute top-0 right-0 bg-green-100 dark:bg-green-900/60 text-green-700 dark:text-green-400 px-4 py-1 rounded-bl-xl font-bold text-xs tracking-wider">EKSPANSI MASIF</div>
+                        
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-full bg-green-50 dark:bg-green-900/30 flex items-center justify-center">
+                                <i class="ph-fill ph-map-pin text-green-500 dark:text-green-400 text-2xl" aria-hidden="true"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-slate-800 dark:text-slate-100">Sumatera & Kaltim</h4>
+                                <p class="text-sm text-slate-500 dark:text-slate-400 font-medium">Penguatan Infrastruktur Hulu</p>
+                            </div>
+                        </div>
+                        
+                        <ul class="space-y-4 mt-6">
+                            <li class="flex items-start gap-3">
+                                <div class="bg-green-50 dark:bg-green-900/30 p-1.5 rounded-lg shrink-0 mt-0.5"><i class="ph-bold ph-plant text-green-600 dark:text-green-400 text-lg" aria-hidden="true"></i></div>
+                                <div>
+                                    <strong class="text-slate-800 dark:text-slate-200 text-sm block mb-1">Terobosan Padi Gamagora (Kaltim)</strong>
+                                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">UGM & Pemkab berhasil menanam benih adaptif iklim yang sanggup panen di tanah tadah hujan, menyelamatkan program swasembada IKN.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="bg-blue-50 dark:bg-blue-900/30 p-1.5 rounded-lg shrink-0 mt-0.5"><i class="ph-bold ph-shield-check text-blue-600 dark:text-blue-400 text-lg" aria-hidden="true"></i></div>
+                                <div>
+                                    <strong class="text-slate-800 dark:text-slate-200 text-sm block mb-1">Serapan Pupuk Maksimal (Sumatera)</strong>
+                                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Sumatera berhasil menyerap 683 ribu ton pupuk bersubsidi dengan lancar, menyokong langsung produktivitas 15.000 hektare sawah baru (seperti di Lampung).</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="bg-orange-50 dark:bg-orange-900/30 p-1.5 rounded-lg shrink-0 mt-0.5"><i class="ph-bold ph-warning text-orange-500 dark:text-orange-400 text-lg" aria-hidden="true"></i></div>
+                                <div>
+                                    <strong class="text-slate-800 dark:text-slate-200 text-sm block mb-1">Petani Sawit Menderita</strong>
+                                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Kontras dengan Padi, petani sawit menderita anjloknya harga Tandan Buah Segar (TBS) secara sepihak dari pabrik pengolahan, memicu intervensi pemerintah.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="border-slate-200 dark:border-slate-800 transition-colors">
+
+            <!-- FAKTA DATA REAL-TIME -->
+            <div id="analisis">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-4">
+                    <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                        <i class="ph-fill ph-chart-line-up text-blue-600 dark:text-blue-500" aria-hidden="true"></i> Panel Pantauan Data Faktual
+                    </h3>
+                    
+                    <div class="flex items-center gap-3 w-full md:w-auto no-print">
+                        <button onclick="printSection('analisis')" class="shrink-0 text-xs flex items-center gap-1.5 px-3 py-2 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors border border-slate-200 dark:border-slate-700 font-semibold">
+                            <i class="ph ph-printer text-sm" aria-hidden="true"></i> Cetak Tabel
+                        </button>
+                        <!-- Search/Filter Input for Table -->
+                        <div class="relative w-full md:w-64">
+                            <i class="ph-fill ph-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500" aria-hidden="true"></i>
+                            <input type="text" id="tableFilter" placeholder="Cari komoditas atau indikator..." aria-label="Filter tabel data faktual" class="w-full pl-9 pr-4 py-2 text-sm border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-agri-500 dark:focus:ring-agri-600 transition-colors placeholder:text-slate-400 dark:placeholder:text-slate-500">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm overflow-x-auto transition-colors">
+                    <table class="w-full text-left border-collapse whitespace-nowrap">
+                        <thead>
+                            <tr>
+                                <th class="py-3 px-4 bg-slate-100 dark:bg-slate-800/50 text-slate-600 dark:text-slate-400">Indikator Metrik</th>
+                                <th class="py-3 px-4 bg-slate-100 dark:bg-slate-800/50 text-slate-600 dark:text-slate-400">Nilai Faktual Terkini (30 Mei 26)</th>
+                                <th class="py-3 px-4 bg-slate-100 dark:bg-slate-800/50 text-slate-600 dark:text-slate-400">Alert Level & Implikasi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dataTable" class="text-sm">
+                            <tr class="border-b border-slate-200 dark:border-slate-800">
+                                <td class="py-3 px-4 font-semibold text-slate-800 dark:text-slate-200">Cabai Rawit Merah (PIHPS)</td>
+                                <td class="py-3 px-4"><span class="font-bold text-red-600 dark:text-red-400">Rp 82.450 / kg</span></td>
+                                <td class="py-3 px-4 text-slate-600 dark:text-slate-400"><span class="text-red-500 dark:text-red-400 text-xs font-bold bg-red-50 dark:bg-red-900/30 px-2 py-1 rounded border border-red-100 dark:border-red-900 mr-2">CRITICAL</span> Melonjak drastis secara nasional, bahkan varian Cabai Merah Keriting meroket +21%.</td>
+                            </tr>
+                            <tr class="border-b border-slate-200 dark:border-slate-800">
+                                <td class="py-3 px-4 font-semibold text-slate-800 dark:text-slate-200">Harga Referensi CPO (Juni)</td>
+                                <td class="py-3 px-4 font-bold dark:text-slate-200">USD 1.029,51 / MT</td>
+                                <td class="py-3 px-4 text-slate-600 dark:text-slate-400"><span class="text-blue-500 dark:text-blue-400 text-xs font-bold bg-blue-50 dark:bg-blue-900/30 px-2 py-1 rounded border border-blue-100 dark:border-blue-900 mr-2">TURUN</span> Ditetapkan Kemendag turun akibat melemahnya permintaan impor dari India.</td>
+                            </tr>
+                            <tr class="border-b border-slate-200 dark:border-slate-800">
+                                <td class="py-3 px-4 font-semibold text-slate-800 dark:text-slate-200">Harga Gabah Kering Panen (GKP)</td>
+                                <td class="py-3 px-4 font-bold dark:text-slate-200">~Rp 7.300/kg</td>
+                                <td class="py-3 px-4 text-slate-600 dark:text-slate-400"><span class="text-orange-500 dark:text-orange-400 text-xs font-bold bg-orange-50 dark:bg-orange-900/30 px-2 py-1 rounded border border-orange-100 dark:border-orange-900 mr-2">NAIK</span> Mengalami kenaikan dan telah melampaui HPP (Rp 6.500/kg) seiring menipisnya pasokan pasca panen raya.</td>
+                            </tr>
+                            <tr class="border-b border-slate-200 dark:border-slate-800">
+                                <td class="py-3 px-4 font-semibold text-slate-800 dark:text-slate-200">Harga TBS Petani Lokal</td>
+                                <td class="py-3 px-4 font-bold dark:text-slate-200">Anjlok di Luar Nalar</td>
+                                <td class="py-3 px-4 text-slate-600 dark:text-slate-400"><span class="text-red-500 dark:text-red-400 text-xs font-bold bg-red-50 dark:bg-red-900/30 px-2 py-1 rounded border border-red-100 dark:border-red-900 mr-2">CRITICAL</span> Paradoks: Global stabil namun PKS beli murah dari pekebun. Kementan ancam cabut izin PKS.</td>
+                            </tr>
+                            <tr class="border-b border-slate-200 dark:border-slate-800">
+                                <td class="py-3 px-4 font-semibold text-slate-800 dark:text-slate-200">Beras Medium & SPHP</td>
+                                <td class="py-3 px-4 font-bold dark:text-slate-200">Rp 15.650 / SPHP Langka</td>
+                                <td class="py-3 px-4 text-slate-600 dark:text-slate-400"><span class="text-orange-500 dark:text-orange-400 text-xs font-bold bg-orange-50 dark:bg-orange-900/30 px-2 py-1 rounded border border-orange-100 dark:border-orange-900 mr-2">WARNING</span> Harga makro turun tipis pasca Iduladha, namun SPHP kosong di beberapa lapak eceran Jatim.</td>
+                            </tr>
+                            <tr class="border-b border-slate-200 dark:border-slate-800">
+                                <td class="py-3 px-4 font-semibold text-slate-800 dark:text-slate-200">Realisasi Distribusi Pupuk</td>
+                                <td class="py-3 px-4 font-bold dark:text-slate-200">2,85 Juta Ton</td>
+                                <td class="py-3 px-4 text-slate-600 dark:text-slate-400"><span class="text-green-600 dark:text-green-400 text-xs font-bold bg-green-50 dark:bg-green-900/30 px-2 py-1 rounded border border-green-100 dark:border-green-900 mr-2">POSITIVE</span> Serapan subsidi nasional mencapai 29% berkat digitalisasi Command Center.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <hr class="border-slate-200 dark:border-slate-800 transition-colors">
+
+            <!-- SUPPORTING INTELLIGENCE (NEWS) -->
+            <div id="berita">
+                <div class="flex flex-col md:flex-row justify-between md:items-end gap-4 mb-6">
+                    <h3 class="text-2xl font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                        <i class="ph-fill ph-globe text-amber-600 dark:text-amber-500" aria-hidden="true"></i> Umpan Berita & Dinamika Pasar
+                    </h3>
+                    <div class="flex items-center gap-4">
+                        <span class="text-sm text-slate-500 dark:text-slate-400 font-medium hidden md:block">Validasi: Berita Faktual (30 Mei 2026)</span>
+                        <button onclick="printSection('berita')" class="no-print w-fit text-xs flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors border border-slate-200 dark:border-slate-700 font-semibold">
+                            <i class="ph ph-printer text-sm" aria-hidden="true"></i> Cetak Analisis
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 print-break">
+                    
+                    <!-- News Item 1 -->
+                    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm card-hover flex flex-col h-full relative overflow-hidden transition-colors">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-red-500"></div>
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider flex items-center gap-1"><i class="ph-fill ph-trend-up text-slate-400 dark:text-slate-500" aria-hidden="true"></i> Harga Eceran (PIHPS)</span>
+                            <span class="text-xs font-medium text-slate-400 dark:text-slate-500">30 Mei 2026</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800 dark:text-slate-200 mb-2 leading-snug hover:text-red-600 dark:hover:text-red-400 cursor-pointer transition-colors">Harga Gabah Melebihi HPP, SPHP Kosong, Cabai Rawit Meroket</h4>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mb-4 flex-1">Harga GKP merangkak naik hingga ~Rp7.300/kg melampaui HPP. Sementara PIHPS mencatat inflasi ganda untuk Hortikultura (Cabai meroket). Di Jatim, pemantauan eceran mencatat langkanya stok Beras SPHP di pasar tradisional.</p>
+                        <div class="flex items-center justify-between mt-auto pt-3 border-t border-slate-100 dark:border-slate-800">
+                            <span class="px-2 py-1 rounded bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-400 text-[10px] font-bold border border-red-100 dark:border-red-900 uppercase tracking-wide">Inflasi Ritel</span>
+                        </div>
+                    </div>
+
+                    <!-- News Item 2 -->
+                    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm card-hover flex flex-col h-full relative overflow-hidden transition-colors">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-amber-500"></div>
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider flex items-center gap-1"><i class="ph-fill ph-plant text-slate-400 dark:text-slate-500" aria-hidden="true"></i> Industri Sawit</span>
+                            <span class="text-xs font-medium text-slate-400 dark:text-slate-500">29 Mei 2026</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800 dark:text-slate-200 mb-2 leading-snug hover:text-amber-600 dark:hover:text-amber-400 cursor-pointer transition-colors">Harga CPO Global Stabil, Kementan Ancam PKS Beli TBS Petani Murah</h4>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mb-4 flex-1">Kemendag menurunkan Referensi Harga CPO Juni ke USD1.029 akibat turunnya minat India. Ironisnya, harga spot justru 4.564 RM, tapi Pabrik Kelapa Sawit (PKS) malah memukul harga TBS petani. Kementan berang dan ancam cabut izin PKS nakal.</p>
+                        <div class="flex items-center justify-between mt-auto pt-3 border-t border-slate-100 dark:border-slate-800">
+                            <span class="px-2 py-1 rounded bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400 text-[10px] font-bold border border-amber-100 dark:border-amber-900 uppercase tracking-wide">Paradoks CPO</span>
+                        </div>
+                    </div>
+
+                    <!-- News Item 3 -->
+                    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm card-hover flex flex-col h-full relative overflow-hidden transition-colors">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-blue-500"></div>
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider flex items-center gap-1"><i class="ph-fill ph-flask text-slate-400 dark:text-slate-500" aria-hidden="true"></i> Pupuk & Inovasi Tani</span>
+                            <span class="text-xs font-medium text-slate-400 dark:text-slate-500">30 Mei 2026</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800 dark:text-slate-200 mb-2 leading-snug hover:text-blue-600 dark:hover:text-blue-400 cursor-pointer transition-colors">Padi Gamagora Solusi Tadah Hujan, Distribusi Pupuk Terlacak "Command Center"</h4>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mb-4 flex-1">Inovasi super genjah 'Padi Gamagora' UGM resmi ditanam massal di Kaltim. Sementara itu, Pupuk Indonesia meluncurkan Command Center 2026 yang memastikan distribusi pupuk tiba tepat waktu dan menghapus krisis input hulu.</p>
+                        <div class="flex items-center justify-between mt-auto pt-3 border-t border-slate-100 dark:border-slate-800">
+                            <span class="px-2 py-1 rounded bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 text-[10px] font-bold border border-blue-100 dark:border-blue-900 uppercase tracking-wide">Teknologi Tani</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- CAUSAL CHAIN MATRIX -->
+                <div class="mt-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm overflow-hidden transition-colors">
+                    <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                        <div>
+                            <h4 class="font-bold text-slate-800 dark:text-slate-200 flex items-center gap-2">
+                                <i class="ph-fill ph-seal-check text-agri-600 dark:text-agri-500" aria-hidden="true"></i> Sintesis & Analisis Hubungan Sebab-Akibat (Causal Chain)
+                            </h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Pemetaan korelasi risiko untuk pengambil keputusan taktis.</p>
+                        </div>
+                    </div>
+                    <div class="p-5 bg-white dark:bg-slate-950 space-y-4 transition-colors">
+                        <div class="flex items-start gap-3">
+                            <i class="ph-fill ph-arrows-merge text-red-500 dark:text-red-400 text-xl mt-1" aria-hidden="true"></i>
+                            <div>
+                                <h5 class="font-bold text-slate-800 dark:text-slate-200">Disrupsi Eceran & Inflasi Daya Beli Sesaat</h5>
+                                <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Kekosongan SPHP di ritel pasar Jatim memaksa masyarakat kembali ke beras medium/premium. Di sisi lain, harga GKP yang merangkak naik mengindikasikan potensi kenaikan harga beras ke depan jika serapan tidak dioptimalkan. Bersamaan dengan melonjaknya harga cabai, margin usaha kuliner mikro terhantam langsung.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 border-t border-slate-100 dark:border-slate-800 pt-4">
+                            <i class="ph-fill ph-globe-hemisphere-east text-blue-500 dark:text-blue-400 text-xl mt-1" aria-hidden="true"></i>
+                            <div>
+                                <h5 class="font-bold text-slate-800 dark:text-slate-200">Asimetri Informasi Sawit: Pabrik vs Petani</h5>
+                                <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Pabrik Kelapa Sawit (PKS) memanfaatkan momentum turunnya Harga Referensi Ekspor (Juni) untuk menekan harga beli TBS dari pekebun mandiri secara berlebihan. Padahal di bursa berjangka (spot), nilai CPO justru tangguh. Ini menyebabkan krisis pendapatan petani sawit yang membutuhkan regulasi/sanksi keras dari pusat.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 border-t border-slate-100 dark:border-slate-800 pt-4">
+                            <i class="ph-fill ph-thermometer-hot text-orange-500 dark:text-orange-400 text-xl mt-1" aria-hidden="true"></i>
+                            <div>
+                                <h5 class="font-bold text-slate-800 dark:text-slate-200">Respons Taktis pada Tantangan Ekosistem Kering</h5>
+                                <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Lahan rawa dan tadah hujan (seperti di Kaltim) kini lebih optimal berkat penemuan bibit mutan 'Gamagora 7'. Adopsi masif ini menjadi masuk akal secara margin lantaran distribusi pupuk subsidi sekarang tidak lagi bocor atau telat, berkat pengawasan real-time Command Center PI.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NEWS VERIFICATION MATRIX -->
+                <div class="mt-8 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm overflow-hidden transition-colors">
+                    <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                        <div>
+                            <h4 class="font-bold text-slate-800 dark:text-slate-200 flex items-center gap-2">
+                                <i class="ph-fill ph-seal-check text-agri-600 dark:text-agri-500" aria-hidden="true"></i> Matriks Verifikasi Berita
+                            </h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Pemeriksaan silang klaim utama dari dinamika nasional per 30 Mei 2026.</p>
+                        </div>
+                        <span class="w-fit px-3 py-1 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300">4 Sumber Berita Tervalidasi</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse whitespace-normal">
+                            <thead>
+                                <tr>
+                                    <th class="py-3 px-4 bg-slate-100 dark:bg-slate-800/50 text-slate-600 dark:text-slate-400">Klaim Berita</th>
+                                    <th class="py-3 px-4 bg-slate-100 dark:bg-slate-800/50 text-slate-600 dark:text-slate-400">Status Verifikasi</th>
+                                    <th class="py-3 px-4 bg-slate-100 dark:bg-slate-800/50 text-slate-600 dark:text-slate-400">Catatan Audit</th>
+                                    <th class="py-3 px-4 bg-slate-100 dark:bg-slate-800/50 text-slate-600 dark:text-slate-400">Sumber Referensi</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-sm bg-white dark:bg-slate-950 transition-colors">
+                                <tr class="border-b border-slate-200 dark:border-slate-800">
+                                    <td class="py-4 px-4 font-semibold text-slate-800 dark:text-slate-200">Harga Gabah Kering Panen (GKP) naik melebihi HPP.</td>
+                                    <td class="py-4 px-4">
+                                        <span class="inline-flex items-center gap-1 px-2 py-1 rounded bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold border border-green-100 dark:border-green-900">
+                                            <i class="ph-fill ph-check-circle" aria-hidden="true"></i> Terverifikasi Kuat
+                                        </span>
+                                    </td>
+                                    <td class="py-4 px-4 text-slate-600 dark:text-slate-400">Laporan mengonfirmasi kenaikan harga gabah hingga Rp7.300/kg di tingkat petani pasca panen raya.</td>
+                                    <td class="py-4 px-4 text-slate-600 dark:text-slate-400">
+                                        <a href="https://www.cnbcindonesia.com/news/20260519135124-4-735948/harga-gabah-diam-diam-naik-ke-rp7300-bos-bulog-bongkar-penyebabnya" target="_blank" rel="noopener" class="text-blue-600 dark:text-blue-400 hover:underline font-medium">CNBC Indonesia</a>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-slate-200 dark:border-slate-800">
+                                    <td class="py-4 px-4 font-semibold text-slate-800 dark:text-slate-200">Kementan ancam PKS yang permainkan/turunkan harga TBS Petani.</td>
+                                    <td class="py-4 px-4">
+                                        <span class="inline-flex items-center gap-1 px-2 py-1 rounded bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold border border-green-100 dark:border-green-900">
+                                            <i class="ph-fill ph-check-circle" aria-hidden="true"></i> Terverifikasi
+                                        </span>
+                                    </td>
+                                    <td class="py-4 px-4 text-slate-600 dark:text-slate-400">Kompas Money & Indoposco memberitakan paradoks HR USD 1.029, CPO RM4.564, namun pabrik sawit (PKS) asimetris menjatuhkan harga beli.</td>
+                                    <td class="py-4 px-4 text-slate-600 dark:text-slate-400">
+                                        <a href="https://money.kompas.com/read/2026/05/29/203910026/harga-cpo-global-naik-tbs-petani-sawit-justru-anjlok" target="_blank" rel="noopener" class="text-blue-600 dark:text-blue-400 hover:underline font-medium">Kompas Money</a>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-slate-200 dark:border-slate-800">
+                                    <td class="py-4 px-4 font-semibold text-slate-800 dark:text-slate-200">Padi Gamagora 7 UGM ditanam di Kaltim sebagai solusi lahan tadah hujan.</td>
+                                    <td class="py-4 px-4">
+                                        <span class="inline-flex items-center gap-1 px-2 py-1 rounded bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold border border-green-100 dark:border-green-900">
+                                            <i class="ph-fill ph-check-circle" aria-hidden="true"></i> Terverifikasi Fakta
+                                        </span>
+                                    </td>
+                                    <td class="py-4 px-4 text-slate-600 dark:text-slate-400">Rilis pers UGM (30 Mei 2026) meresmikan tanam benih adaptif iklim ini bersama Pemkab Penajam Paser Utara.</td>
+                                    <td class="py-4 px-4 text-slate-600 dark:text-slate-400">
+                                        <a href="https://ugm.ac.id/id/berita/padi-gamagora-ditanam-di-kaltim-digadang-jadi-solusi-pertanian-tadah-hujan/" target="_blank" rel="noopener" class="text-blue-600 dark:text-blue-400 hover:underline font-medium">Humas UGM</a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="py-4 px-4 font-semibold text-slate-800 dark:text-slate-200">Pupuk Indonesia rilis Command Center untuk real-time tracking distribusi subsidi.</td>
+                                    <td class="py-4 px-4">
+                                        <span class="inline-flex items-center gap-1 px-2 py-1 rounded bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold border border-green-100 dark:border-green-900">
+                                            <i class="ph-fill ph-check-circle" aria-hidden="true"></i> Terverifikasi
+                                        </span>
+                                    </td>
+                                    <td class="py-4 px-4 text-slate-600 dark:text-slate-400">Inikata & situs resmi Pupuk Indonesia memvalidasi beroperasinya pengawasan digital rantai pasok agar pupuk datang sebelum masa tanam (klaim Menko).</td>
+                                    <td class="py-4 px-4 text-slate-600 dark:text-slate-400">
+                                        <a href="https://www.pupuk-indonesia.com/media-info/detail/841/menko-zulhas-sekarang-pupuk-bersubsidi-datang-tepat-waktu" target="_blank" rel="noopener" class="text-blue-600 dark:text-blue-400 hover:underline font-medium">Pupuk Indonesia</a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="border-slate-200 dark:border-slate-800 transition-colors">
+
+            <!-- STRATEGIC RECOMMENDATIONS (TIERS & ROLES) -->
+            <div id="aksi">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                    <h3 class="text-2xl font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                        <i class="ph-fill ph-check-circle text-agri-600 dark:text-agri-500" aria-hidden="true"></i> Aksi Strategis Berbasis Skenario (Immediate - Mid Term)
+                    </h3>
+                    <button onclick="printSection('aksi')" class="no-print w-fit text-xs flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors border border-slate-200 dark:border-slate-700 font-semibold">
+                        <i class="ph ph-printer text-sm" aria-hidden="true"></i> Cetak Aksi
+                    </button>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- PEMERINTAH -->
+                    <div class="bg-white dark:bg-slate-900 border border-blue-200 dark:border-blue-900/50 rounded-xl shadow-sm overflow-hidden flex flex-col transition-colors">
+                        <div class="bg-blue-50 dark:bg-blue-900/30 px-5 py-3 border-b border-blue-100 dark:border-blue-900/50 flex items-center justify-between">
+                            <h4 class="font-bold text-blue-800 dark:text-blue-300">PEMERINTAH / K/L</h4>
+                            <span class="text-xs font-bold text-blue-600 dark:text-blue-400 bg-white dark:bg-slate-800 px-2 py-1 rounded shadow-sm"><i class="ph-bold ph-bank" aria-hidden="true"></i></span>
+                        </div>
+                        <div class="p-5 flex-1">
+                            <ul class="space-y-3 text-sm text-slate-700 dark:text-slate-300">
+                                <li class="flex gap-2 items-start"><i class="ph-bold ph-caret-right text-purple-500 dark:text-purple-400 mt-0.5" aria-hidden="true"></i> <span><strong>Amankan Kontrak Beras:</strong> Manfaatkan tren kenaikan harga GKP dengan mengamankan kontrak suplai beras secara langsung dengan penggilingan lokal.</span></li>
+                                <li class="flex gap-2 items-start"><i class="ph-bold ph-caret-right text-purple-500 dark:text-purple-400 mt-0.5" aria-hidden="true"></i> <span><strong>Distribusi Alternatif Beras:</strong> Substitusi kelangkaan SPHP Bulog di pasar ritel (terutama Jatim) dengan mem-<i>blending</i> stok beras cadangan mandiri untuk diserap kelas menengah-bawah.</span></li>
+                                <li class="flex gap-2 items-start"><i class="ph-bold ph-caret-right text-purple-500 dark:text-purple-400 mt-0.5" aria-hidden="true"></i> <span><strong>Rantai Dingin Cabai:</strong> Optimalkan *cold storage* truk antar-pulau untuk menangkap cuan dari inflasi cabai rawit merah yang menembus Rp82.450/kg di kota besar.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 p-6 md:p-8 text-center md:text-left flex flex-col md:flex-row justify-between items-center gap-4 transition-colors">
+            <div class="text-sm text-slate-500 dark:text-slate-400">
+                <p class="font-semibold text-slate-800 dark:text-slate-200 mb-1">🌾 Agri-Intelligence Brief - Berbasis Pengamatan Faktual</p>
+                <p>Mencakup 9 Komoditas Strategis | Mitigasi El Niño & Inflasi</p>
+            </div>
+            <div class="text-sm text-slate-500 dark:text-slate-400 md:text-right">
+                <p>Kontak: <a href="mailto:intelligence@agri-monitor.id" class="text-agri-600 dark:text-agri-500 hover:underline">intelligence@agri-monitor.id</a></p>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // 1. Dynamic Timestamp Generation
+        function updateTimestamp() {
+            const now = new Date();
+            const options = { 
+                year: 'numeric', month: 'long', day: 'numeric', 
+                hour: '2-digit', minute: '2-digit', timeZoneName: 'short' 
+            };
+            const timeStr = now.toLocaleDateString('id-ID', options);
+            const timeElement = document.getElementById('dynamic-time');
+            if(timeElement) timeElement.textContent = timeStr;
+        }
+        updateTimestamp();
+
+        // 2. Dark Mode Toggle Logic
+        function toggleDarkMode() {
+            const htmlEl = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            
+            htmlEl.classList.toggle('dark');
+            htmlEl.classList.toggle('light');
+            
+            if (htmlEl.classList.contains('dark')) {
+                icon.classList.remove('ph-moon');
+                icon.classList.add('ph-sun');
+            } else {
+                icon.classList.remove('ph-sun');
+                icon.classList.add('ph-moon');
+            }
+        }
+
+        // 3. Table Data Filtering
+        const filterInput = document.getElementById('tableFilter');
+        if (filterInput) {
+            filterInput.addEventListener('keyup', function() {
+                const filterValue = this.value.toLowerCase();
+                const rows = document.querySelectorAll('#dataTable tr');
+                
+                rows.forEach(row => {
+                    const textContent = row.textContent.toLowerCase();
+                    if (textContent.includes(filterValue)) {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+            });
+        }
+
+        // 4. Print Specific Section
+        function printSection(sectionId) {
+            // Dapatkan semua elemen utama di dalam <main>
+            const mainChildren = document.querySelectorAll('main > div, main > hr');
+            
+            // Tambahkan class temporary ke elemen yang tidak ingin dicetak
+            mainChildren.forEach(el => {
+                if(el.id !== sectionId) {
+                    el.classList.add('hide-on-print-temp');
+                }
+            });
+            
+            // Panggil dialog print browser
+            window.print();
+            
+            // Fungsi pembersihan (mengembalikan tampilan semula)
+            const cleanup = () => {
+                mainChildren.forEach(el => el.classList.remove('hide-on-print-temp'));
+            };
+
+            // Event saat print dialog ditutup (didukung browser modern)
+            window.addEventListener('afterprint', cleanup, {once: true});
+            
+            // Fallback (berjaga-jaga jika event afterprint tidak tertrigger di beberapa mobile browser)
+            setTimeout(cleanup, 2000);
+        }
+    </script>
+</body>
+</html>
